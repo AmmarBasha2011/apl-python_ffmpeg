@@ -1,0 +1,20 @@
+{
+  "name": "python_ffmpeg",
+  "package": "python-ffmpeg",
+  "version": "1.0.0",
+  "title": "مكتبة python_ffmpeg — مكتبة ffmpeg للغة APL للغة APL",
+  "description": "مكتبة ffmpeg للغة APL. كلمات عربية للغة APL تلف حزمة ffmpeg.",
+  "entry": "python_ffmpeg_funcs.py",
+  "license": "PSF-2.0",
+  "python": ">=3.9",
+  "requires": [
+    "python-ffmpeg"
+  ],
+  "libraries": [],
+  "keywords": [
+    "apl",
+    "arabic",
+    "python_ffmpeg"
+  ],
+  "homepage": "https://github.com/AmmarBasha2011/apl-python_ffmpeg"
+}
