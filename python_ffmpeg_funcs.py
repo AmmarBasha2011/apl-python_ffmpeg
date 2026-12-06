@@ -1,6 +1,6 @@
 """مولّد تلقائياً — مكتبة python_ffmpeg لـ APL.
 
-مكتبة ffmpeg للغة APL.
+مكتبة python_ffmpeg — مكتبة ffmpeg للغة APL للغة APL.
 
 كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية ffmpeg، وتُرجم كل اسم إلى مسار
 Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
@@ -9,72 +9,66 @@ Python كامل. كل عنصر يشير إلى كائن Python حقيقي في �
 import re
 
 PYTHON_FFMPEG_FUNCS = {
-    "فمبيج_إحصاءات_إحصاءات": "ffmpeg.statistics.Statistics",
-    "فمبيج_إحصاءات_إحصاءات_فروم_سطر": "ffmpeg.statistics.Statistics.from_line",
-    "فمبيج_اسينسيو_فمبيج_F_فمبيج": "ffmpeg.asyncio.ffmpeg.FFmpeg",
-    "فمبيج_اسينسيو_فمبيج_F_فمبيج_اوتبوت": "ffmpeg.asyncio.ffmpeg.FFmpeg.output",
-    "فمبيج_اسينسيو_فمبيج_F_فمبيج_تيرمينات": "ffmpeg.asyncio.ffmpeg.FFmpeg.terminate",
-    "فمبيج_اسينسيو_فمبيج_F_فمبيج_خيار": "ffmpeg.asyncio.ffmpeg.FFmpeg.option",
-    "فمبيج_اسينسيو_فمبيج_F_فمبيج_يكسيكوت": "ffmpeg.asyncio.ffmpeg.FFmpeg.execute",
-    "فمبيج_اسينسيو_فمبيج_F_فمبيج_ينبوت": "ffmpeg.asyncio.ffmpeg.FFmpeg.input",
-    "فمبيج_اسينسيو_وتيلس_إنشاء_سوبروسيس": "ffmpeg.asyncio.utils.create_subprocess",
-    "فمبيج_اسينسيو_وتيلس_اقرأ_تدفق": "ffmpeg.asyncio.utils.read_stream",
-    "فمبيج_اسينسيو_وتيلس_ريدلينيس": "ffmpeg.asyncio.utils.readlines",
-    "فمبيج_اسينسيو_وتيلس_ينسور_تدفق_ريدير": "ffmpeg.asyncio.utils.ensure_stream_reader",
-    "فمبيج_بروتوكول_F_فمبيج_بروتوكول": "ffmpeg.protocol.FFmpegProtocol",
-    "فمبيج_بروتوكول_F_فمبيج_بروتوكول_اوتبوت": "ffmpeg.protocol.FFmpegProtocol.output",
-    "فمبيج_بروتوكول_F_فمبيج_بروتوكول_تيرمينات": "ffmpeg.protocol.FFmpegProtocol.terminate",
-    "فمبيج_بروتوكول_F_فمبيج_بروتوكول_خيار": "ffmpeg.protocol.FFmpegProtocol.option",
-    "فمبيج_بروتوكول_F_فمبيج_بروتوكول_عند": "ffmpeg.protocol.FFmpegProtocol.on",
-    "فمبيج_بروتوكول_F_فمبيج_بروتوكول_يكسيكوت": "ffmpeg.protocol.FFmpegProtocol.execute",
-    "فمبيج_بروتوكول_F_فمبيج_بروتوكول_يميت": "ffmpeg.protocol.FFmpegProtocol.emit",
-    "فمبيج_بروتوكول_F_فمبيج_بروتوكول_ينبوت": "ffmpeg.protocol.FFmpegProtocol.input",
-    "فمبيج_بروجريس_بروجريس": "ffmpeg.progress.Progress",
-    "فمبيج_بروجريس_تراكير": "ffmpeg.progress.Tracker",
-    "فمبيج_خيارات_خيار": "ffmpeg.options.Option",
-    "فمبيج_خيارات_خيار_بويلد": "ffmpeg.options.Option.build",
-    "فمبيج_خيارات_خيارات": "ffmpeg.options.Options",
-    "فمبيج_خيارات_خيارات_اوتبوت": "ffmpeg.options.Options.output",
-    "فمبيج_خيارات_خيارات_بويلد": "ffmpeg.options.Options.build",
-    "فمبيج_خيارات_خيارات_خيار": "ffmpeg.options.Options.option",
-    "فمبيج_خيارات_خيارات_ينبوت": "ffmpeg.options.Options.input",
-    "فمبيج_فمبيج_F_فمبيج": "ffmpeg.ffmpeg.FFmpeg",
-    "فمبيج_فمبيج_F_فمبيج_اوتبوت": "ffmpeg.ffmpeg.FFmpeg.output",
-    "فمبيج_فمبيج_F_فمبيج_تيرمينات": "ffmpeg.ffmpeg.FFmpeg.terminate",
-    "فمبيج_فمبيج_F_فمبيج_خيار": "ffmpeg.ffmpeg.FFmpeg.option",
-    "فمبيج_فمبيج_F_فمبيج_يكسيكوت": "ffmpeg.ffmpeg.FFmpeg.execute",
-    "فمبيج_فمبيج_F_فمبيج_ينبوت": "ffmpeg.ffmpeg.FFmpeg.input",
-    "فمبيج_ملف_اوتبوت_ملف": "ffmpeg.file.OutputFile",
-    "فمبيج_ملف_اوتبوت_ملف_بويلد": "ffmpeg.file.OutputFile.build",
-    "فمبيج_ملف_ملف": "ffmpeg.file.File",
-    "فمبيج_ملف_ملف_بويلد": "ffmpeg.file.File.build",
-    "فمبيج_ملف_ينبوت_ملف": "ffmpeg.file.InputFile",
-    "فمبيج_ملف_ينبوت_ملف_بويلد": "ffmpeg.file.InputFile.build",
-    "فمبيج_وتيلس_إنشاء_سوبروسيس": "ffmpeg.utils.create_subprocess",
-    "فمبيج_وتيلس_اقرأ_تدفق": "ffmpeg.utils.read_stream",
-    "فمبيج_وتيلس_بارس_حجم": "ffmpeg.utils.parse_size",
-    "فمبيج_وتيلس_بارس_وقت": "ffmpeg.utils.parse_time",
-    "فمبيج_وتيلس_ريدلينيس": "ffmpeg.utils.readlines",
-    "فمبيج_وتيلس_هل_نوافذ": "ffmpeg.utils.is_windows",
-    "فمبيج_وتيلس_ينسور_يو": "ffmpeg.utils.ensure_io",
-    "فمبيج_يرورس_F_فمبيج_الريدي_يكسيكوتيد": "ffmpeg.errors.FFmpegAlreadyExecuted",
-    "فمبيج_يرورس_F_فمبيج_خطأ": "ffmpeg.errors.FFmpegError",
-    "فمبيج_يرورس_F_فمبيج_خطأ_إنشاء": "ffmpeg.errors.FFmpegError.create",
-    "فمبيج_يرورس_F_فمبيج_ملف_نوت_فاوند": "ffmpeg.errors.FFmpegFileNotFound",
-    "فمبيج_يرورس_F_فمبيج_ونسوبورتيد_كوديك": "ffmpeg.errors.FFmpegUnsupportedCodec",
-    "فمبيج_يرورس_F_فمبيج_ينفاليد_كوماند": "ffmpeg.errors.FFmpegInvalidCommand",
+    "فمبيج_داج_توبو_رتّب": "ffmpeg.dag.topo_sort",
+    "فمبيج_داج_جلب_اوتجوينج_يدجيس": "ffmpeg.dag.get_outgoing_edges",
+    "فمبيج_داج_جلب_ينكومينج_يدجيس": "ffmpeg.dag.get_incoming_edges",
+    "فمبيج_داج_داج_نود": "ffmpeg.dag.DagNode",
+    "فمبيج_داج_داج_يدج": "ffmpeg.dag.DagEdge",
+    "فمبيج_داج_كوارج_ريبر_نود": "ffmpeg.dag.KwargReprNode",
+    "فمبيج_داج_كوارج_ريبر_نود_لونج_ريبر": "ffmpeg.dag.KwargReprNode.long_repr",
+    "فمبيج_نوديس_اوتبوت_تدفق": "ffmpeg.nodes.OutputStream",
+    "فمبيج_نوديس_اوتبوت_تدفق_جلب_ارجس": "ffmpeg.nodes.OutputStream.get_args",
+    "فمبيج_نوديس_اوتبوت_تدفق_جلوبال_ارجس": "ffmpeg.nodes.OutputStream.global_args",
+    "فمبيج_نوديس_اوتبوت_تدفق_شغّل": "ffmpeg.nodes.OutputStream.run",
+    "فمبيج_نوديس_اوتبوت_تدفق_شغّل_اسينك": "ffmpeg.nodes.OutputStream.run_async",
+    "فمبيج_نوديس_اوتبوت_تدفق_كومبيل": "ffmpeg.nodes.OutputStream.compile",
+    "فمبيج_نوديس_اوتبوت_تدفق_ميرج_اوتبوتس": "ffmpeg.nodes.OutputStream.merge_outputs",
+    "فمبيج_نوديس_اوتبوت_تدفق_وفيروريت_اوتبوت": "ffmpeg.nodes.OutputStream.overwrite_output",
+    "فمبيج_نوديس_اوتبوت_نود": "ffmpeg.nodes.OutputNode",
+    "فمبيج_نوديس_اوتبوت_وبيراتور": "ffmpeg.nodes.output_operator",
+    "فمبيج_نوديس_تدفق": "ffmpeg.nodes.Stream",
+    "فمبيج_نوديس_تدفق_عرض": "ffmpeg.nodes.Stream.view",
+    "فمبيج_نوديس_تدفق_وبيراتور": "ffmpeg.nodes.stream_operator",
+    "فمبيج_نوديس_جلب_تدفق_سبيك_نوديس": "ffmpeg.nodes.get_stream_spec_nodes",
+    "فمبيج_نوديس_جلب_تدفق_طبّق": "ffmpeg.nodes.get_stream_map",
+    "فمبيج_نوديس_جلب_تدفق_طبّق_نوديس": "ffmpeg.nodes.get_stream_map_nodes",
+    "فمبيج_نوديس_جلوبال_نود": "ffmpeg.nodes.GlobalNode",
+    "فمبيج_نوديس_صفّي_نود": "ffmpeg.nodes.FilterNode",
+    "فمبيج_نوديس_صفّي_وبيراتور": "ffmpeg.nodes.filter_operator",
+    "فمبيج_نوديس_فيلتيرابل_تدفق": "ffmpeg.nodes.FilterableStream",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_اسبليت": "ffmpeg.nodes.FilterableStream.asplit",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_اوتبوت": "ffmpeg.nodes.FilterableStream.output",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_تريم": "ffmpeg.nodes.FilterableStream.trim",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_دراوبوكس": "ffmpeg.nodes.FilterableStream.drawbox",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_دراوتيكست": "ffmpeg.nodes.FilterableStream.drawtext",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_زومبان": "ffmpeg.nodes.FilterableStream.zoompan",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_سيتبتس": "ffmpeg.nodes.FilterableStream.setpts",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_صفّي": "ffmpeg.nodes.FilterableStream.filter",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_صفّي_2": "ffmpeg.nodes.FilterableStream.filter_",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_صفّي_مولتي_اوتبوت": "ffmpeg.nodes.FilterableStream.filter_multi_output",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_فليب": "ffmpeg.nodes.FilterableStream.vflip",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_قسّم": "ffmpeg.nodes.FilterableStream.split",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_كروب": "ffmpeg.nodes.FilterableStream.crop",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_كولورتشانيلميكسير": "ffmpeg.nodes.FilterableStream.colorchannelmixer",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_كونكات": "ffmpeg.nodes.FilterableStream.concat",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_هفليب": "ffmpeg.nodes.FilterableStream.hflip",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_هوي": "ffmpeg.nodes.FilterableStream.hue",
+    "فمبيج_نوديس_فيلتيرابل_تدفق_وفيرلي": "ffmpeg.nodes.FilterableStream.overlay",
+    "فمبيج_نوديس_ميرج_اوتبوتس_نود": "ffmpeg.nodes.MergeOutputsNode",
+    "فمبيج_نوديس_نود": "ffmpeg.nodes.Node",
+    "فمبيج_نوديس_نود_تدفق": "ffmpeg.nodes.Node.stream",
+    "فمبيج_نوديس_ينبوت_نود": "ffmpeg.nodes.InputNode",
 }
 
 PYTHON_FFMPEG_CONSTS = {
-    "فمبيج_ملف_TYPE_تشيكينج": "ffmpeg.file.TYPE_CHECKING",
 }
 
-IMPORT_MODULES = ['ffmpeg', 'ffmpeg.asyncio.ffmpeg', 'ffmpeg.asyncio.utils', 'ffmpeg.errors', 'ffmpeg.ffmpeg', 'ffmpeg.file', 'ffmpeg.options', 'ffmpeg.progress', 'ffmpeg.protocol', 'ffmpeg.statistics', 'ffmpeg.utils']
+IMPORT_MODULES = ['ffmpeg', 'ffmpeg.dag', 'ffmpeg.nodes']
 IMPORT_CHECK = r"(?<![\w.])(?:ffmpeg)\."
 IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
 
 PYTHON_FFMPEG_HELP = [
-    "# python_ffmpeg - مكتبة ffmpeg للغة APL",
+    "# python_ffmpeg - مكتبة python_ffmpeg — مكتبة ffmpeg للغة APL للغة APL",
 ]
 
 _PYTHON_FFMPEG_TOKEN = re.compile(
